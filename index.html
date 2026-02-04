@@ -9,17 +9,43 @@
 <body>
     <header>
         <h1 data-lang="ko">만화과 4학년 졸업작품 전시</h1>
-        <div class="lang-selector">
-            <select id="lang-select">
-                <option value="ko">한국어</option>
-                <option value="ja">日本語</option>
-                <option value="zh">中文</option>
-            </select>
+        <div class="header-controls">
+            <div id="search-container">
+                <input type="text" id="search-input" placeholder="제목이나 작가를 검색하세요">
+            </div>
+            <div class="lang-selector">
+                <select id="lang-select">
+                    <option value="ko">한국어</option>
+                    <option value="ja">日本語</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
         </div>
     </header>
+
+    <nav id="seasonal-nav">
+        <ul>
+            <li><button class="nav-btn active" data-season="all">전체</button></li>
+            <li><button class="nav-btn" data-season="spring">봄</button></li>
+            <li><button class="nav-btn" data-season="summer">여름</button></li>
+            <li><button class="nav-btn" data-season="autumn">가을</button></li>
+            <li><button class="nav-btn" data-season="winter">겨울</button></li>
+        </ul>
+    </nav>
+
     <main id="manga-bookshelf">
         <!-- 작품 템플릿이 여기에 동적으로 추가됩니다. -->
     </main>
+
+    <div id="manga-viewer" class="hidden">
+        <button id="viewer-close">&times;</button>
+        <button id="viewer-prev" class="nav-arrow">&lt;</button>
+        <div class="viewer-content">
+            <img id="viewer-image" src="" alt="Manga Page">
+        </div>
+        <button id="viewer-next" class="nav-arrow">&gt;</button>
+        <div id="viewer-progress">1 / 10</div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
